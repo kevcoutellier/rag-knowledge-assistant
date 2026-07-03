@@ -1,0 +1,3 @@
+{"question": "What is covered by the standard maintenance contract?", "ground_truth": "The standard maintenance contract covers preventive maintenance visits, corrective repairs with parts included, and 24/7 phone support with a 4-hour response SLA."}
+{"question": "How do I reset the admin password?", "ground_truth": "Use the recovery console: boot in safe mode, run `admin-tool reset-password`, then confirm via the email sent to the registered administrator address."}
+{"question": "What is the refund policy for annual subscriptions?", "ground_truth": "Annual subscriptions can be refunded pro-rata within the first 90 days; after 90 days, the remaining balance is converted to service credits."}
