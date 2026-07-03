@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-knowledge-assistant"
+version = "0.1.0"
+description = "Production-style RAG pipeline: LangGraph flow with grading & hallucination check, hybrid ChromaDB retrieval, RAGAS evaluation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kevin Coutellier", email = "kev.coutellier@gmail.com" }]
+dependencies = [
+    "langchain>=0.3",
+    "langchain-openai>=0.2",
+    "langchain-community>=0.3",
+    "langchain-chroma>=0.1.4",
+    "langchain-ollama>=0.2",
+    "langchain-text-splitters>=0.3",
+    "langgraph>=0.2",
+    "chromadb>=0.5",
+    "rank-bm25>=0.2.2",
+    "pypdf>=4.0",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic-settings>=2.2",
+    "typer>=0.12",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+eval = ["ragas>=0.2", "datasets>=2.19"]
+tracing = ["langfuse>=2.30"]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.4",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+rag = "rag_assistant.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
